@@ -1,0 +1,30 @@
+[project]
+name = "stefano-lunar-lander-dqn"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "StephM83", email = "71820524+StephM83@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "gymnasium[box2d]>=1.4.0",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "torch>=2.14.1",
+]
+
+[project.scripts]
+stefano-lunar-lander-dqn = "stefano_lunar_lander_dqn:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
