@@ -1,4 +1,6 @@
 import gymnasium as gym
+import torch
+from torch import nn
 
 env = gym.make("LunarLander-v3")
 episode_rewards = []
@@ -22,6 +24,6 @@ for episode in range(5):
     episode_rewards.append(total_reward)
 
 reward_average = sum(episode_rewards)/len(episode_rewards)
-print(round(reward_average, 1))
+print("Average reward: ",round(reward_average, 1))
 
 env.close()
