@@ -1,4 +1,4 @@
-import torch
+"""import torch
 from torch import nn
 import gymnasium as gym
 
@@ -26,5 +26,15 @@ print(total)
 env = gym.make("LunarLander-v3")
 observation, info = env.reset(seed=42)
 state = torch.tensor(observation)
+"""
+from collections import deque
+import random
 
-
+memory = deque(maxlen=5)
+for step in range(7):
+    memory.append((step, step % 4, step * 10.0))
+sample = random.sample(memory,3)
+print(sample)
+sample_pick = sample[2]
+state, action, reward = sample_pick
+print(reward)
