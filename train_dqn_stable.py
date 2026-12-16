@@ -63,7 +63,7 @@ batch_size = 64
 total_steps = 0
 episode_rewards = []
 best_evaluation = -1000.0
-experiment_name = "stable_run1"
+experiment_name = "stable_run3"
 
 env = gym.make("LunarLander-v3")
 

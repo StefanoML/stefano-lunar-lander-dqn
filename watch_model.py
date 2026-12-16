@@ -3,7 +3,7 @@ import torch
 from torch import nn
 import pygame
 
-model_file = "final_model.pt"
+model_file = "landed_rule_run2_best_evaluated.pt"
 episodes = 5
 
 q_network = nn.Sequential(
