@@ -20,7 +20,6 @@ The final model was evaluated 4 times with 100 games each (400 games in total):
 | 3  | 265.1   |    97 of 100    |        97 of 100         |
 | 4  | 273.5   |    100 of 100   |        99 of 100         |
 |Total| 270.2  |      98.3%      |          97.5%           |
-|--------------|-----------------|--------------------------|
 
 A random agent averages about -217.
 
@@ -132,6 +131,8 @@ The landed rule gave a higher average, a higher worst run and more flag landings
 - The other `.pt` files are models and checkpoints from the experiments, named after their experiment and run.
 
 ## How to run
+
+Install the dependencies first with `uv sync`. The project is set up for PyTorch with CUDA on an NVIDIA GPU.
 
 ```
 uv run python train_dqn_stable_landed.py 1
