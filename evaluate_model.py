@@ -43,6 +43,6 @@ def evaluate_model(model_file, episodes):
     average_reward = sum(episode_rewards) / len(episode_rewards)
     print(model_file, "| average", round(average_reward, 1), "| 200 or more:", successes, "of", episodes, "| landed between flags:", landings_between_flags, "of", episodes)
 
-model_files = ["flags_checkpoint_400.pt"]
+model_files = ["failure_memory_refined_3_checkpoint_300.pt", "failure_memory_refined_3_checkpoint_350.pt", "failure_memory_refined_3_checkpoint_400.pt", "failure_memory_refined_3_checkpoint_450.pt"]
 for model_file in model_files:
     evaluate_model(model_file, 100)
