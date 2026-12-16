@@ -3,7 +3,7 @@ import torch
 from torch import nn
 import pygame
 
-model_file = "landed_rule_run2_best_evaluated.pt"
+model_file = "final_model.pt"
 episodes = 5
 
 q_network = nn.Sequential(
@@ -45,7 +45,7 @@ for episode in range(episodes):
             "Predicted final score: " + str(round(predicted_final, 1)),
         ]
         for line_number, line in enumerate(lines):
-            text = font.render(line, True, (0, 0, 0))
+            text = font.render(line, True, (255, 255, 255))
             screen.blit(text, (10, 10 + line_number * 22))
         pygame.display.flip()
         pygame.event.pump()

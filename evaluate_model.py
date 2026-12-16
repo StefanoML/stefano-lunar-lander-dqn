@@ -43,6 +43,6 @@ def evaluate_model(model_file, episodes):
     average_reward = sum(episode_rewards) / len(episode_rewards)
     print(model_file, "| average", round(average_reward, 1), "| 200 or more:", successes, "of", episodes, "| landed between flags:", landings_between_flags, "of", episodes)
 
-model_files = ["landed_rule_run1_best_evaluated.pt", "landed_rule_run2_best_evaluated.pt", "landed_rule_run3_best_evaluated.pt"]
+model_files = ["final_model.pt"]
 for model_file in model_files:
     evaluate_model(model_file, 100)

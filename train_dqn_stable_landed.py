@@ -1,3 +1,6 @@
+""" This version of the training has improved rules like the lander shouldn't move anymore after landing
+That, after observing an issue with it still trying to reach the closest point to the landing pad after touching the floor,
+Which will deduct point."""
 import gymnasium as gym
 import torch
 from torch import nn
