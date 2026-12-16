@@ -146,3 +146,10 @@ The number after `train_dqn_stable_landed.py` is the run number, used in the nam
 I built this project step by step with Claude AI as a helper. It explained concepts in depth (Q-values, exploration, experience replay, the target network, and later the stability fixes), gave me extra exercises, feedback about the code and helped me brainstorming to find better solutions and improvements. `evaluate_model.py` and `watch_model.py` were written by Claude.
 
 The flag rule and the landed rule came from my own observations while watching the agent, and the failure memory was my own idea ( I decided to keep it even though it didn't give a good result, because it was part of the process to get to the final result).
+
+
+## References
+
+- Mnih et al. (2015), "Human-level control through deep reinforcement learning", Nature. The DQN method: experience replay, target network and error clipping (the idea behind the Huber loss).
+- van Hasselt, Guez and Silver (2016), "Deep Reinforcement Learning with Double Q-learning", AAAI. Double DQN.
+- Farama Foundation, Gymnasium: the `LunarLander-v3` environment.
