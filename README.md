@@ -20,7 +20,7 @@ The final model was evaluated 4 times with 100 games each (400 games in total):
 | 3  | 265.1   |    97 of 100    |        97 of 100         |
 | 4  | 273.5   |    100 of 100   |        99 of 100         |
 |Total| 270.2  |      98.3%      |          97.5%           |
-|-----------------------------------------------------------|
+|--------------|-----------------|--------------------------|
 
 A random agent averages about -217.
 
@@ -139,8 +139,7 @@ uv run python evaluate_model.py
 uv run python watch_model.py
 ```
 
-The number after `train_dqn_stable_landed.py` is the run number, used in the names of the saved files. `watch_model.py` opens a window, so it must be run on a computer with a screen.
-
+The number after `train_dqn_stable_landed.py` is the run number, used in the names of the saved files.
 ## Use of AI
 
 I built this project step by step with Claude AI as a helper. It explained concepts in depth (Q-values, exploration, experience replay, the target network, and later the stability fixes), gave me extra exercises, feedback about the code and helped me brainstorming to find better solutions and improvements. `evaluate_model.py` and `watch_model.py` were written by Claude.
