@@ -43,10 +43,12 @@ epsilon = 1.0
 memory = deque(maxlen=50000)
 batch_size = 64
 total_steps = 0
+episode_rewards = []
+best_average = -1000.0
 
 env = gym.make("LunarLander-v3")
 
-for episode in range(300):
+for episode in range(500):
     observation, info = env.reset()
     total_reward = 0
     episode_over = False
@@ -61,7 +63,10 @@ for episode in range(300):
             action = q_values.argmax().item()
 
         next_observation, reward, terminated, truncated, info = env.step(action)
-        memory.append((observation, action, reward, next_observation, not terminated))
+        training_reward = reward
+        if terminated and reward == 100 and abs(next_observation[0]) > 0.2:
+            training_reward = 0.0
+        memory.append((observation, action, training_reward, next_observation, not terminated))
 
         # learn from a random batch of past experiences
         if len(memory) >= batch_size:
@@ -88,6 +93,17 @@ for episode in range(300):
         episode_over = terminated or truncated
 
     epsilon = max(0.05, epsilon * 0.95)
-    print("Episode", episode, "epsilon", round(epsilon, 2), "total reward", round(total_reward, 1))
+    episode_rewards.append(total_reward)
+    recent_rewards = episode_rewards[-100:]
+    average_reward = sum(recent_rewards) / len(recent_rewards)
+    print("Episode", episode, "epsilon", round(epsilon, 2), "total reward", round(total_reward, 1), "average of last 100", round(average_reward, 1))
+
+    if len(episode_rewards) >= 100 and average_reward > best_average:
+        best_average = average_reward
+        torch.save(q_network.state_dict(), "best_model_flags.pt")
+        print("New best average, model saved")
+
+    if episode % 50 == 0:
+        torch.save(q_network.state_dict(), "flags_checkpoint_" + str(episode) + ".pt")
 
 env.close()
